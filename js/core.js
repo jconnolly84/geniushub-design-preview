@@ -157,7 +157,7 @@
   "<img src=\"icons/cf.png\" alt=\"\">",
   "<img src=\"icons/im.png\" alt=\"\">",
   "<img src=\"icons/pr.svg\" alt=\"\">",
-  "<svg aria-hidden=\"true\" class=\"lucide lucide-vault\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m7.9 7.9 2.7 2.7\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m13.4 10.6 2.7-2.7\" /> <circle cx=\"7.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m7.9 16.1 2.7-2.7\" /> <circle cx=\"16.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m13.4 13.4 2.7 2.7\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> </svg>"
+  "<svg class=\"safe\" aria-hidden=\"true\" viewBox=\"0 0 28 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><rect x=\"3\" y=\"3\" width=\"22\" height=\"21\" rx=\"4\" fill=\"currentColor\" fill-opacity=\".08\"/><path d=\"M7 24v1.5M21 24v1.5M3 9h2M3 18h2M21 11v5\"/><circle cx=\"12.5\" cy=\"13.5\" r=\"5.3\"/><path d=\"M12.5 8.2v2.2M12.5 13.5h.01\" stroke-width=\"2.4\"/></svg>"
 ];
   const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
 
