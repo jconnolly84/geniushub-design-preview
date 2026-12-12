@@ -1,0 +1,1 @@
+Design preview based on [GeniusHub by Caleb](https://github.com/calebvernon/genius-hub). Unofficial student project. Platform artwork from Classfolio, PRIMMcode and iMedia Genius. Lucide and Manrope licences included. This preview covers the website only.
