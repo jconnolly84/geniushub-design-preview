@@ -467,3 +467,10 @@ kbd{margin-left:auto;background:#eef1f7;padding:4px 7px;border-radius:5px;font-s
 
 
 body{transition:none}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.reveal{opacity:1;transform:none}.launch p{display:flow-root}
+
+.logo{background:none}
+.logo img{width:100%}
+.brand-name{font-size:1.38rem;letter-spacing:-.055em}
+.brand-name b{color:var(--blue);font-weight:800}
+.brand{gap:9px}
+@media(max-width:400px){.brand-name{font-size:1.08rem}.brand{gap:6px}.nav-inner{gap:6px}}
