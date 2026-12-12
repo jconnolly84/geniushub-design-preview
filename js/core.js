@@ -132,7 +132,7 @@
   /* ---------- theme ---------- */
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
-    const b = $('#themeBtn'); if (b) b.innerHTML = t === 'dark' ? SVG.sun : SVG.moon;
+    const b = $('#themeBtn'); if (b) { b.innerHTML = t === 'dark' ? SVG.sun : SVG.moon; b.setAttribute('aria-label', t === 'dark' ? 'Light mode' : 'Dark mode'); }
   }
   const initialTheme = store.get('gh_preview_theme', (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark');
   document.documentElement.dataset.theme = initialTheme;
@@ -151,6 +151,14 @@
     ['index.html', 'Home'], ['apps.html', 'All apps'],
     ['classfolio.html', 'ClassFolio'], ['imedia.html', 'iMedia Genius'], ['primmcode.html', 'PRIMMcode'], ['vault.html', 'Vault']
   ];
+  const navIcons = [
+  "<svg aria-hidden=\"true\" class=\"lucide lucide-house\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /> </svg>",
+  "<svg aria-hidden=\"true\" class=\"lucide lucide-layout-grid\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" /> </svg>",
+  "<img src=\"icons/cf.png\" alt=\"\">",
+  "<img src=\"icons/im.png\" alt=\"\">",
+  "<img src=\"icons/pr.svg\" alt=\"\">",
+  "<svg aria-hidden=\"true\" class=\"lucide lucide-vault\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m7.9 7.9 2.7 2.7\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m13.4 10.6 2.7-2.7\" /> <circle cx=\"7.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m7.9 16.1 2.7-2.7\" /> <circle cx=\"16.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m13.4 13.4 2.7 2.7\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> </svg>"
+];
   const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
 
   function buildChrome() {
@@ -170,12 +178,12 @@
           <span class="brand-name">Genius<b>Hub</b></span>
         </a>
         <nav class="nav-links" id="navLinks" aria-label="Main">
-          ${NAV.map(([h, l]) => `<a href="${h}"${h === here || (here === '' && h === 'index.html') ? ' class="active" aria-current="page"' : ''}>${l}</a>`).join('')}
+          ${NAV.map(([h, l], i) => `<a href="${h}" aria-label="${l}"${h === here ? ' aria-current="page"' : ''}>${navIcons[i]}</a>`).join('')}
         </nav>
         <div class="nav-tools">
-          <button class="icon-btn kbd-btn" id="openPalette" aria-label="Search everything">${SVG.search}<span>Search</span><span class="kbd">Ctrl K</span></button>
+          <button class="icon-btn" id="openPalette" aria-label="Search (Ctrl K)">${SVG.search}</button>
           <button class="icon-btn" id="themeBtn" aria-label="Toggle light or dark theme"></button>
-          <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false">${SVG.menu}</button>
+
         </div>
       </div>`;
     document.body.insertBefore(nav, $('main'));
@@ -198,9 +206,7 @@
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       applyTheme(next); store.set('gh_preview_theme', next);
     });
-    $('#burger').addEventListener('click', e => {
-      const open = $('#navLinks').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', open);
-    });
+
 
     const onScroll = () => {
       const h = document.documentElement; const max = h.scrollHeight - h.clientHeight;
